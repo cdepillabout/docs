@@ -44,7 +44,7 @@ import XMonad
         xK_t, xK_Tab, xK_w, xK_z, xfork, {- xmessage, -} xmonad)
 import XMonad.Actions.CycleWS (shiftNextScreen, swapNextScreen)
 import XMonad.Hooks.DynamicLog (PP, ppCurrent, ppTitle, ppVisible, ppUrgent, statusBar, xmobarColor, wrap)
-import XMonad.Hooks.EwmhDesktops (ewmh, fullscreenEventHook)
+import XMonad.Hooks.EwmhDesktops (ewmh, ewmhFullscreen)
 import XMonad.Hooks.ManageDocks
        (AvoidStruts, ToggleStruts(ToggleStruts), avoidStruts, docks,
         manageDocks)
@@ -59,7 +59,7 @@ import qualified XMonad.StackSet as W
 
 main :: IO ()
 main = do
-  configWithXMobar <- myXmobar . ewmh $ docks myXMonadConfig
+  configWithXMobar <- myXmobar . ewmhFullscreen . ewmh $ docks myXMonadConfig
   xmonad configWithXMobar
 
 -- Need to override the default xmobar function in order to
@@ -131,7 +131,6 @@ myXMonadConfig =
     , manageHook = composeAll [myManageHooks, manageDocks]
     , modMask = myModMask
     , terminal = "termonad"
-    , handleEventHook = handleEventHook def <+> fullscreenEventHook
     }
 
 myLogHook :: X ()
